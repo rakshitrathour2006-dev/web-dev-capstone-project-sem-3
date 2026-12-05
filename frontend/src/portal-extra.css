@@ -1,0 +1,56 @@
+/* Small additions on top of styles.css for the pages that talk to the real API. */
+.panel { border: 1px solid var(--border); border-radius: 8px; background: var(--card); box-shadow: var(--shadow-panel); }
+.panel-body { padding: 20px; }
+.panel + .panel { margin-top: 16px; }
+.panel h2 { margin: 0 0 4px; font-family: var(--font-heading); font-size: 15px; font-weight: 800; }
+.panel .sub { margin: 0 0 14px; color: var(--muted-foreground); font-size: 12px; }
+
+.form-stack { display: grid; gap: 14px; }
+.form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.field { display: grid; gap: 6px; font-size: 12px; font-weight: 600; }
+.field-label em { margin-left: 6px; color: var(--muted-foreground); font-size: 10px; font-style: normal; font-weight: 500; }
+.field input:not([type="checkbox"]):not([type="file"]), .field select, .field textarea {
+  width: 100%; border: 1px solid var(--input); border-radius: 6px; padding: 9px 11px; background: var(--background); font-size: 13px; font-weight: 400; }
+.field textarea { min-height: 100px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid color-mix(in oklch, var(--primary) 45%, transparent); outline-offset: 1px; }
+.field-error { border-radius: 6px; padding: 10px 12px; color: var(--destructive); background: color-mix(in oklch, var(--destructive) 10%, var(--card)); font-size: 12px; }
+
+.auth-wrap { display: grid; max-width: 440px; margin: 30px auto; gap: 16px; }
+.auth-wrap .page-title { font-size: 28px; }
+.role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 8px; background: var(--muted); }
+.role-tabs button { border-radius: 6px; padding: 9px; font-size: 12px; font-weight: 700; color: var(--muted-foreground); }
+.role-tabs button.on { color: var(--foreground); background: var(--card); box-shadow: var(--shadow-panel); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.stat-grid .recruiter-stat strong { display: block; font-family: var(--font-heading); font-size: 26px; line-height: 1.1; }
+.stat-grid .recruiter-stat small { color: var(--muted-foreground); font-size: 11px; }
+
+.list-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding: 14px 18px; }
+.list-row:last-child { border-bottom: 0; }
+.list-row .meta { display: grid; gap: 3px; min-width: 0; flex: 1 1 260px; }
+.list-row .meta strong { font-size: 14px; }
+.list-row .meta span, .list-row .meta small { color: var(--muted-foreground); font-size: 12px; }
+.row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row-unread { background: color-mix(in oklch, var(--primary) 6%, var(--card)); }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: 18px; }
+.workspace-2 { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 26px; margin-top: 24px; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+.pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 18px; font-size: 12px; }
+
+.prose-block p { margin: 0 0 10px; font-size: 14px; line-height: 1.65; white-space: pre-line; }
+.prose-block h3 { margin: 18px 0 8px; font-family: var(--font-heading); font-size: 13px; font-weight: 800; }
+.kv { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; font-size: 13px; }
+.kv dt { color: var(--muted-foreground); }
+.progress-track { height: 8px; overflow: hidden; border-radius: 99px; background: var(--muted); }
+.progress-track > div { height: 100%; border-radius: 99px; background: var(--primary); }
+.bell-count { position: absolute; top: -5px; right: -5px; min-width: 16px; height: 16px; font-size: 9px; }
+.link { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.pill-verified { display: inline-flex; align-items: center; gap: 4px; border-radius: 99px; padding: 2px 8px; color: var(--primary); background: color-mix(in oklch, var(--primary) 12%, var(--card)); font-size: 10px; font-weight: 700; }
+.pill-warn { display: inline-flex; align-items: center; gap: 4px; border-radius: 99px; padding: 2px 8px; color: var(--sun); background: var(--sun-soft); font-size: 10px; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .split, .workspace-2 { grid-template-columns: 1fr; }
+  .form-grid-3 { grid-template-columns: 1fr; }
+  .kv { grid-template-columns: 1fr; }
+}
